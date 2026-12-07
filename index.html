@@ -8,7 +8,7 @@
 <meta property="og:title" content="Siddharth &amp; Diya · Save the Date">
 <meta property="og:description" content="19 · 20 · 21 February 2027 · Aurika, Udaipur">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#03241B">
+<meta name="theme-color" content="#0B1E33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap">
@@ -19,7 +19,7 @@ body{margin:0;background:#E9E1D0;color:#2E3B33;font-family:'Cormorant Garamond',
 body.locked{overflow:hidden;height:100svh}
 a{color:#0B6B4B}a:hover{color:#064E36}
 p,h1,h2,h3{margin:0}
-.page{position:relative;width:100%;max-width:440px;margin:0 auto;background:#FBF6EC;overflow:hidden;box-shadow:0 0 40px rgba(60,40,10,.12)}
+.page{position:relative;width:100%;max-width:440px;margin:0 auto;background:#FBF6EC;overflow:clip;box-shadow:0 0 40px rgba(60,40,10,.12)}
 .script{font-family:'Pinyon Script',cursive;font-weight:400}
 .caps{font-family:Cinzel,serif}
 .foil{background:linear-gradient(100deg,#7A5518 0%,#B8893A 25%,#8A6420 45%,#E3C27A 52%,#8A6420 60%,#B8893A 78%,#7A5518 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
@@ -32,36 +32,59 @@ p,h1,h2,h3{margin:0}
 .drop{animation:fall 4s ease-in forwards}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 
-/* ---------- gate (opening doors) ---------- */
-#gate{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 16px;transition:opacity 1s ease .2s,visibility 1s ease .2s}
+/* sky lanterns */
+.lan{position:absolute;bottom:-14%;border-radius:32% 32% 20% 20%/24% 24% 14% 14%;background:linear-gradient(180deg,#B8551C 0%,#F08A2E 28%,#FFC56A 68%,#FFEBB0 100%);box-shadow:0 0 16px 4px rgba(255,160,60,.45),0 0 40px 10px rgba(255,140,40,.15);opacity:0;animation:lanRise var(--d,24s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes lanRise{0%{transform:translate(0,0);opacity:0}6%{opacity:var(--o,1)}50%{transform:translate(var(--sx,10px),-62vh)}90%{opacity:var(--o,1)}100%{transform:translate(0,-128vh);opacity:0}}
+
+/* ---------- gate: light the diya ---------- */
+#gate{position:fixed;inset:0;z-index:40;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 16px;transition:opacity 1.1s ease,visibility 1.1s ease}
 #gate.gone{opacity:0;visibility:hidden}
-.gate-frame{position:absolute;inset:12px;border:1px solid rgba(160,120,50,.5);pointer-events:none}
-.arch{position:relative;width:300px;height:420px;margin:6px 0}
-.niche{position:absolute;inset:0;clip-path:path('M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20 A30 30 0 0 1 196 45 A30 30 0 0 1 237.5 76 A30 30 0 0 1 268 117 A30 30 0 0 1 280 170 L280 420 Z');background:radial-gradient(ellipse at 50% 70%,#FFD98A 0,#F2B456 30%,#0B4F3A 75%)}
+.g-wall{position:absolute;inset:0;background-color:#F3E2BC;background-image:repeating-linear-gradient(45deg,rgba(150,105,40,.12) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(150,105,40,.12) 0 1px,transparent 1px 22px),radial-gradient(ellipse at 50% 85%,#FFE7B3 0,#F3E2BC 45%,#DCC08A 100%)}
+.night{transition:filter 2.2s ease}
+#gate:not(.lit) .night{filter:brightness(.42) saturate(.35) contrast(1.05)}
+.moonlight{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(90,140,210,.55),rgba(20,45,100,.85));mix-blend-mode:multiply;pointer-events:none;transition:opacity 2.2s ease}
+.lit .moonlight{opacity:0}
+.warmth{position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,rgba(255,190,90,.55),rgba(255,170,70,0) 55%);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity 1.6s ease .2s}
+.lit .warmth{opacity:1}
+.gate-frame{position:absolute;inset:12px;border:1px solid rgba(160,120,50,.55);pointer-events:none}
+.g-text{position:relative;text-align:center}
+.arch-wrap{position:relative;width:300px;height:420px;margin:6px 0}
+.arch{position:absolute;inset:0}
+.niche{position:absolute;inset:0;overflow:hidden;clip-path:path('M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20 A30 30 0 0 1 196 45 A30 30 0 0 1 237.5 76 A30 30 0 0 1 268 117 A30 30 0 0 1 280 170 L280 420 Z');background:linear-gradient(180deg,#0B1E33 0%,#123A52 55%,#2C6A62 80%,#D9904A 100%)}
 .door{position:absolute;top:0;width:150px;height:420px;background:#0B6B4B;transition:transform 2.4s cubic-bezier(.65,.05,.25,1),opacity 2.4s ease-in}
 .door.l{left:0;border-right:1px solid #E3C27A;transform-origin:left center;transform:perspective(900px) rotateY(0deg)}
 .door.r{right:0;border-left:1px solid #E3C27A;transform-origin:right center;transform:perspective(900px) rotateY(0deg)}
 .open .door.l{transform:perspective(900px) rotateY(-100deg);opacity:0}
 .open .door.r{transform:perspective(900px) rotateY(100deg);opacity:0}
-.tap{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:10px 20px;border:1px solid #E3C27A;border-radius:999px;background:rgba(6,78,54,.92);color:#F3D98B;font-family:Cinzel,serif;font-size:11px;letter-spacing:.22em;white-space:nowrap;pointer-events:none;animation:pulse 2s ease-in-out infinite;transition:opacity .5s}
-.open .tap{opacity:0;animation:none}
-#gateBtn{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-@media (max-height:640px){.arch{transform:scale(.82);margin:-34px 0}}
+.lampmask path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.5s ease-in-out .5s}
+.lit .lampmask path{stroke-dashoffset:0}
+.lamps{filter:drop-shadow(0 0 3px #FFB547) drop-shadow(0 0 8px rgba(255,170,60,.6))}
+.g-diya{position:absolute;left:50%;bottom:-6px;width:96px;height:70px;margin-left:-48px;z-index:3}
+.g-halo{position:absolute;left:50%;top:-60px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,100,.7),rgba(255,150,50,0) 62%);transform:scale(.2);opacity:0;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+.lit .g-halo{transform:scale(1);opacity:1;animation:glow 3s ease-in-out 2s infinite}
+.g-flame{position:absolute;left:41px;top:-2px;width:15px;height:32px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 75%,#FFFBE6 0,#FFD36B 35%,#FF8A1F 70%,#E0521A 100%);transform-origin:50% 100%;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.lit .g-flame{transform:scale(1);animation:flick 1.6s ease-in-out 1s infinite}
+.g-hint{position:relative;padding:10px 20px;border:1px solid rgba(243,217,139,.8);border-radius:999px;background:rgba(6,40,30,.55);color:#F3D98B;font-family:Cinzel,serif;font-size:11px;letter-spacing:.22em;animation:pulse 2s ease-in-out infinite;transition:opacity .6s}
+.lit .g-hint{opacity:0;animation:none}
+#gateBtn{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+@media (max-height:680px){.arch-wrap{transform:scale(.8);margin:-40px 0}}
 
-/* ---------- hero night scene ---------- */
-.hero{position:relative;min-height:max(720px,100svh);overflow:hidden;background:linear-gradient(180deg,#021A13 0%,#04291F 35%,#0A4636 75%,#0E5A44 100%);color:#F3EAD2}
+/* ---------- scroll journey into Aurika ---------- */
+#journey{position:relative;height:330vh;background:#0B1E33}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(180deg,#071728 0%,#0B2740 32%,#123F55 58%,#2B6A60 78%,#C98447 100%);color:#F3EAD2}
+.paint{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
 .stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 20px 30px,#FFF6DC,transparent),radial-gradient(1px 1px at 110px 80px,#F3D98B,transparent),radial-gradient(1.6px 1.6px at 170px 150px,#fff,transparent),radial-gradient(1px 1px at 60px 190px,#FFF6DC,transparent),radial-gradient(1.2px 1.2px at 140px 20px,#fff,transparent);background-size:200px 220px;animation:twinkle 5s ease-in-out infinite}
-.stars.b{background-position:90px 60px;animation-duration:7s;animation-delay:2s;opacity:.7}
-.moon{position:absolute;top:30px;right:26px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#FFFBEA,#F6E2A8 70%);box-shadow:0 0 30px 10px rgba(246,226,168,.25),0 0 80px 30px rgba(246,226,168,.08)}
-#fw{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.scene{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:2}
-.hero-text{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 20px 0}
+.moon{position:absolute;top:26px;right:24px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#FFFBEA,#F6E2A8 70%);box-shadow:0 0 30px 10px rgba(246,226,168,.25)}
+.layer{position:absolute;inset:0;will-change:transform}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+.lan-back .lan{filter:blur(.3px)}
+.lan-front .lan{filter:blur(2.2px)}
+.j-text{position:absolute;left:0;right:0;top:13%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px;will-change:transform,opacity}
 .h-in{opacity:0}
 .entered .h-in{animation:heroIn 1.6s cubic-bezier(.2,.7,.2,1) both}
-.lantern{position:absolute;bottom:22%;width:13px;height:17px;border-radius:40% 40% 28% 28%;background:radial-gradient(circle at 50% 72%,#FFF0C2 0,#FFB547 45%,#D2702C 100%);box-shadow:0 0 14px 5px rgba(255,170,70,.45);opacity:0;z-index:2;animation:lantern 20s linear infinite;animation-play-state:paused}
-.entered .lantern{animation-play-state:running}
-.bird{position:absolute;top:14%;left:-40px;z-index:2;animation:fly 26s linear infinite}
-.scroll-hint{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scene{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;will-change:transform;transform-origin:50% 44.2%}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#FFF8E6 0,#FBF0D6 60%,#F6E7C6 100%);opacity:0;pointer-events:none}
+.j-hint{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px}
 .refl{animation:shimmer 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
 .diya{animation:bobdiya 4s ease-in-out infinite;transform-box:fill-box}
 .win{animation:twinkle 3s ease-in-out infinite}
@@ -78,6 +101,8 @@ p,h1,h2,h3{margin:0}
 .lead{font-style:italic;font-size:19px;line-height:1.5;color:#3A463F}
 .label{font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;color:#7A5518}
 .parents{font-family:Cinzel,serif;font-size:11.5px;line-height:1.8;letter-spacing:.08em;color:#0B6B4B}
+.orn path{stroke-dasharray:120;stroke-dashoffset:120}
+.orn.in path{animation:draw 1.6s ease forwards}
 .stage{position:relative;width:100%;max-width:360px;margin-top:6px;overflow:hidden}
 .stage svg{display:block;width:100%;height:auto}
 .sway{transform-box:fill-box;animation:sway 6s ease-in-out infinite}
@@ -105,7 +130,6 @@ p,h1,h2,h3{margin:0}
 .cal{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-style:italic;text-underline-offset:4px}
 .pill{margin-top:8px;min-height:46px;padding:0 28px;display:inline-flex;align-items:center;background:#0B6B4B;color:#FBF6EC;border-radius:999px;font-family:Cinzel,serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-decoration:none;box-shadow:0 8px 20px rgba(11,107,75,.25)}
 .pill:hover{color:#fff;background:#064E36}
-.divider{display:block}
 
 .js .rise{opacity:0}
 .js .rise.in{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
@@ -114,6 +138,7 @@ p,h1,h2,h3{margin:0}
 
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 @keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
 @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes fall{0%{transform:translate(0,-30px) rotate(0);opacity:0}8%{opacity:.95}100%{transform:translate(60px,900px) rotate(560deg);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -121,57 +146,79 @@ p,h1,h2,h3{margin:0}
 @keyframes fromR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
 @keyframes heroIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-@keyframes lantern{0%{transform:translate(0,0);opacity:0}6%{opacity:.95}25%{transform:translate(12px,-22vh)}50%{transform:translate(-10px,-45vh)}75%{transform:translate(10px,-68vh);opacity:.8}100%{transform:translate(-4px,-92vh);opacity:0}}
-@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(260px,-30px)}100%{transform:translate(520px,10px)}}
 @keyframes shimmer{0%,100%{transform:scaleX(1) translateX(0);opacity:.32}50%{transform:scaleX(1.015) translateX(2px);opacity:.42}}
 @keyframes bobdiya{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes flick{0%,100%{transform:scale(1,1)}30%{transform:scale(.88,1.1)}60%{transform:scale(1.08,.92)}}
 @keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rise,.js .zoom,.h-in{opacity:1}.lantern,.bird{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rise,.js .zoom,.h-in{opacity:1}.lan{display:none}.orn path{stroke-dashoffset:0}}
 </style>
 </head>
 <body class="locked">
-<noscript><style>#gate{display:none}body.locked{overflow:auto;height:auto}.h-in{opacity:1}</style></noscript>
+<noscript><style>#gate{display:none}body.locked{overflow:auto;height:auto}.h-in{opacity:1}.orn path{stroke-dashoffset:0}</style></noscript>
 
-<!-- ============ OPENING GATE ============ -->
-<div id="gate" class="jaali">
-<div class="gate-frame"></div>
+<!-- ============ GATE: LIGHT THE DIYA ============ -->
+<div id="gate">
+<div class="g-wall night"></div>
+<div class="moonlight"></div>
+<div class="gate-frame night"></div>
+<div class="g-text night">
 <p class="caps" style="font-size:12px;letter-spacing:.22em;color:#0B6B4B">|| SHREE GANESHAY NAMAH ||</p>
 <p class="foil script" style="font-size:40px;line-height:1.2">Shubh Vivah</p>
-<div class="arch" id="arch">
+</div>
+<div class="arch-wrap">
+<div class="arch night" id="arch">
 <div class="niche">
+<span class="lan" style="left:22%;width:12px;height:16px;--d:14s;--dl:-3s"></span>
+<span class="lan" style="left:48%;width:16px;height:21px;--d:16s;--dl:-9s"></span>
+<span class="lan" style="left:70%;width:10px;height:13px;--d:13s;--dl:-6s"></span>
+<span class="lan" style="left:35%;width:9px;height:12px;--d:15s;--dl:-12s"></span>
 <div class="door l"><div class="studs" style="position:absolute;top:120px;bottom:28px;left:34px;right:16px;border:1px solid #E3C27A"></div><div style="position:absolute;top:250px;right:6px;width:16px;height:16px;border-radius:50%;border:2px solid #F3D98B"></div></div>
 <div class="door r"><div class="studs" style="position:absolute;top:120px;bottom:28px;left:16px;right:34px;border:1px solid #E3C27A"></div><div style="position:absolute;top:250px;left:6px;width:16px;height:16px;border-radius:50%;border:2px solid #F3D98B"></div></div>
 </div>
 <svg width="300" height="420" viewBox="0 0 300 420" style="position:absolute;inset:0;overflow:visible;pointer-events:none" aria-hidden="true">
-<path d="M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20 A30 30 0 0 1 196 45 A30 30 0 0 1 237.5 76 A30 30 0 0 1 268 117 A30 30 0 0 1 280 170 L280 420" fill="none" stroke="#B8893A" stroke-width="3"/>
+<defs>
+<mask id="lampMask" class="lampmask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="460">
+<path pathLength="100" d="M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20" stroke="#fff" stroke-width="16" fill="none"/>
+<path pathLength="100" d="M280 420 L280 170 A30 30 0 0 0 268 117 A30 30 0 0 0 237.5 76 A30 30 0 0 0 196 45 A30 30 0 0 0 150 20" stroke="#fff" stroke-width="16" fill="none"/>
+</mask>
+</defs>
 <path d="M4 420 L4 166 A40 40 0 0 1 18 104 A40 40 0 0 1 54 58 A40 40 0 0 1 100 26 A40 40 0 0 1 150 2 A40 40 0 0 1 200 26 A40 40 0 0 1 246 58 A40 40 0 0 1 282 104 A40 40 0 0 1 296 166 L296 420" fill="none" stroke="#E8871E" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 11"/>
 <path d="M4 420 L4 166 A40 40 0 0 1 18 104 A40 40 0 0 1 54 58 A40 40 0 0 1 100 26 A40 40 0 0 1 150 2 A40 40 0 0 1 200 26 A40 40 0 0 1 246 58 A40 40 0 0 1 282 104 A40 40 0 0 1 296 166 L296 420" fill="none" stroke="#F6B21B" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 11" stroke-dashoffset="5.5"/>
+<path d="M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20 A30 30 0 0 1 196 45 A30 30 0 0 1 237.5 76 A30 30 0 0 1 268 117 A30 30 0 0 1 280 170 L280 420" fill="none" stroke="#B8893A" stroke-width="3"/>
+<g class="lamps" mask="url(#lampMask)"><path d="M20 420 L20 170 A30 30 0 0 1 32 117 A30 30 0 0 1 62.5 76 A30 30 0 0 1 104 45 A30 30 0 0 1 150 20 A30 30 0 0 1 196 45 A30 30 0 0 1 237.5 76 A30 30 0 0 1 268 117 A30 30 0 0 1 280 170 L280 420" fill="none" stroke="#FFE7A8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0.1 14"/></g>
 </svg>
-<span class="tap" aria-hidden="true">TAP TO OPEN</span>
 </div>
-<p class="caps" style="font-size:12px;letter-spacing:.2em;color:#7A5518">SIDDHARTH &amp; DIYA · 19–21 FEB 2027</p>
-<button id="gateBtn" aria-label="Open the invitation"></button>
+<div class="g-diya" aria-hidden="true">
+<div class="g-halo"></div>
+<div class="g-flame"></div>
+<svg width="96" height="44" viewBox="0 0 90 44" style="position:absolute;left:0;top:28px;overflow:visible"><path d="M8 6 Q45 40 82 6 Q64 13 45 13 Q26 13 8 6Z" fill="#D9A84E"/><path d="M82 6 Q89 2 89 -3" stroke="#D9A84E" stroke-width="3" fill="none"/><path d="M36 26 h18 l5 14 h-28z" fill="#B8863B"/><path d="M45 9V3" stroke="#5A3C12" stroke-width="1.6"/></svg>
+</div>
+</div>
+<p class="g-hint" aria-hidden="true">TAP TO LIGHT THE DIYA</p>
+<div class="warmth"></div>
+<button id="gateBtn" aria-label="Light the diya and open the invitation"></button>
 </div>
 
 <canvas id="dust" aria-hidden="true"></canvas>
 
 <main class="page" id="page">
 
-<!-- ============ HERO: AURIKA BY NIGHT ============ -->
-<section class="hero" id="hero">
-<div class="stars"></div><div class="stars b"></div>
+<!-- ============ SCROLL JOURNEY: LANTERN SKY INTO AURIKA ============ -->
+<section id="journey">
+<div class="pin" id="pin">
+<svg class="paint" aria-hidden="true"><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .75  0 0 0 1.1 -.35"/></filter><rect width="100%" height="100%" filter="url(#brush)"/></svg>
+<div class="stars"></div>
 <div class="moon"></div>
 <canvas id="fw" aria-hidden="true"></canvas>
-<svg class="bird" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6 Q6 1 11 6 Q16 1 21 6" stroke="#F3EAD2" stroke-width="1.4" fill="none" opacity=".7"/></svg>
-<svg class="bird" width="18" height="9" viewBox="0 0 26 12" style="top:19%;animation-delay:-9s;animation-duration:30s" aria-hidden="true"><path d="M1 6 Q6 1 11 6 Q16 1 21 6" stroke="#F3EAD2" stroke-width="1.6" fill="none" opacity=".6"/></svg>
+<div class="layer lan-back" id="lBack"></div>
 
-<div class="hero-text" id="heroText">
+<div class="j-text" id="jText">
 <p class="caps h-in" style="font-size:11.5px;letter-spacing:.22em;color:#E9D7A8;animation-delay:.2s">|| SHREE GANESHAY NAMAH ||</p>
-<p class="caps h-in" style="margin-top:22px;font-size:11px;letter-spacing:.3em;color:#F3EAD2;animation-delay:.6s">SAVE THE DATE FOR THE WEDDING OF</p>
+<p class="caps h-in" style="margin-top:20px;font-size:11px;letter-spacing:.3em;color:#F3EAD2;animation-delay:.6s">SAVE THE DATE FOR THE WEDDING OF</p>
 <h1 class="script" style="margin-top:6px;display:flex;flex-direction:column;align-items:center;line-height:1.02">
 <span class="foil2 h-in" style="font-size:64px;animation-delay:1s">Siddharth</span>
 <span class="h-in" style="font-size:32px;color:#E3C27A;animation-delay:1.4s">&amp;</span>
@@ -181,61 +228,64 @@ p,h1,h2,h3{margin:0}
 <p class="caps h-in" style="margin-top:6px;font-size:11px;letter-spacing:.3em;color:#E3C27A;animation-delay:2.6s">AURIKA · UDAIPUR</p>
 </div>
 
-<span class="lantern" style="left:12%;animation-delay:0s"></span>
-<span class="lantern" style="left:28%;animation-delay:6s;animation-duration:24s"></span>
-<span class="lantern" style="left:47%;animation-delay:11s"></span>
-<span class="lantern" style="left:66%;animation-delay:3s;animation-duration:22s"></span>
-<span class="lantern" style="left:83%;animation-delay:14s"></span>
-<span class="lantern" style="left:38%;animation-delay:17s;animation-duration:26s"></span>
-
 <svg class="scene" id="scene" viewBox="0 0 390 420" aria-hidden="true">
 <defs>
-<radialGradient id="dusk" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2B456" stop-opacity=".55"/><stop offset=".55" stop-color="#C98A3E" stop-opacity=".18"/><stop offset="1" stop-color="#C98A3E" stop-opacity="0"/></radialGradient>
-<radialGradient id="palGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+<radialGradient id="dusk" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2B456" stop-opacity=".6"/><stop offset=".55" stop-color="#C98A3E" stop-opacity=".2"/><stop offset="1" stop-color="#C98A3E" stop-opacity="0"/></radialGradient>
+<radialGradient id="palGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD58A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+<radialGradient id="doorGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".5" stop-color="#FFE39A" stop-opacity=".8"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></radialGradient>
 <radialGradient id="dglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC461" stop-opacity=".8"/><stop offset="1" stop-color="#FFC461" stop-opacity="0"/></radialGradient>
-<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4A39"/><stop offset="1" stop-color="#031D15"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5A58"/><stop offset="1" stop-color="#06221C"/></linearGradient>
+<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCF94"/><stop offset="1" stop-color="#C39A5A"/></linearGradient>
+<linearGradient id="midG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4DDA8"/><stop offset="1" stop-color="#D3AC69"/></linearGradient>
+<linearGradient id="domeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9B87A"/><stop offset=".45" stop-color="#FBEBC4"/><stop offset="1" stop-color="#CFA862"/></linearGradient>
 <pattern id="archWin" width="9" height="14" patternUnits="userSpaceOnUse"><path d="M2 14V7C2 3.4 7 3.4 7 7V14Z" fill="#FFDF8C"/></pattern>
 <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.4"/></filter>
 <clipPath id="lakeClip"><rect x="0" y="281" width="390" height="140"/></clipPath>
-<symbol id="chhatri" viewBox="0 0 14 20"><rect x="2" y="10" width="10" height="9" fill="#D9B87A"/><rect x="4.5" y="12" width="5" height="7" fill="#FFDF8C"/><rect x="0" y="9" width="14" height="2" fill="#F0D9A6"/><path d="M1 9C1 1.5 13 1.5 13 9Z" fill="#EED7A4" stroke="#C9A04A" stroke-width=".6"/><path d="M7 3V-1" stroke="#E3C27A" stroke-width="1"/></symbol>
+<symbol id="chhatri" viewBox="0 0 14 20"><rect x="2" y="10" width="10" height="9" fill="#D9B87A"/><rect x="4.5" y="12" width="5" height="7" fill="#FFDF8C"/><rect x="0" y="9" width="14" height="2" fill="#F0D9A6"/><path d="M1 9C1 1.5 13 1.5 13 9Z" fill="url(#domeG)" stroke="#C9A04A" stroke-width=".6"/><path d="M7 3V-1" stroke="#E3C27A" stroke-width="1"/></symbol>
 <symbol id="palace" viewBox="-4 -12 238 124" overflow="visible">
-<rect x="0" y="70" width="230" height="40" fill="#D3AF6E"/>
-<rect x="-2" y="67" width="234" height="4" fill="#F1DCA8"/>
+<rect x="0" y="70" width="230" height="40" fill="url(#wallG)"/>
+<rect x="0" y="104" width="230" height="6" fill="#B08650"/>
+<rect x="-2" y="67" width="234" height="4" fill="#F4E0AE"/>
 <rect x="6" y="79" width="218" height="18" fill="url(#archWin)"/>
-<rect x="14" y="44" width="62" height="26" fill="#D9B87A"/>
-<rect x="12" y="41" width="66" height="3" fill="#F1DCA8"/>
+<rect x="14" y="44" width="62" height="26" fill="url(#wallG)"/>
+<rect x="12" y="41" width="66" height="3" fill="#F4E0AE"/>
 <rect x="18" y="50" width="54" height="14" fill="url(#archWin)"/>
-<rect x="154" y="44" width="62" height="26" fill="#D9B87A"/>
-<rect x="152" y="41" width="66" height="3" fill="#F1DCA8"/>
+<rect x="154" y="44" width="62" height="26" fill="url(#wallG)"/>
+<rect x="152" y="41" width="66" height="3" fill="#F4E0AE"/>
 <rect x="158" y="50" width="54" height="14" fill="url(#archWin)"/>
-<rect x="72" y="26" width="86" height="44" fill="#E2C384"/>
-<rect x="70" y="23" width="90" height="3" fill="#F6E2B2"/>
-<rect x="78" y="31" width="74" height="14" fill="url(#archWin)"/>
-<path d="M104 70V54C104 43 126 43 126 54V70Z" fill="#FFE39A"/>
-<path d="M92 23C92 3 138 3 138 23Z" fill="#EED7A4" stroke="#C9A04A" stroke-width=".8"/>
-<rect x="93" y="21" width="44" height="3" fill="#F6E2B2"/>
+<rect x="72" y="26" width="86" height="44" fill="url(#midG)"/>
+<rect x="70" y="23" width="90" height="3" fill="#F8E6B8"/>
+<rect x="96" y="31" width="38" height="12" fill="url(#archWin)"/>
+<circle cx="115" cy="60" r="22" fill="url(#doorGlow)"/>
+<path d="M104 70V54C104 43 126 43 126 54V70Z" fill="#FFF1C4" stroke="#E3C27A" stroke-width=".8"/>
+<rect x="78" y="50" width="15" height="12" fill="#E2C385"/><rect x="81" y="52" width="9" height="8" fill="#FFE08A"/><path d="M76 50C76 42 95 42 95 50Z" fill="url(#domeG)"/><rect x="77" y="62" width="17" height="2" fill="#C9A04A"/>
+<rect x="137" y="50" width="15" height="12" fill="#E2C385"/><rect x="140" y="52" width="9" height="8" fill="#FFE08A"/><path d="M135 50C135 42 154 42 154 50Z" fill="url(#domeG)"/><rect x="136" y="62" width="17" height="2" fill="#C9A04A"/>
+<path d="M92 23C92 3 138 3 138 23Z" fill="url(#domeG)" stroke="#C9A04A" stroke-width=".8"/>
+<rect x="93" y="21" width="44" height="3" fill="#F8E6B8"/>
 <path d="M115 4V-8" stroke="#E3C27A" stroke-width="1.6"/><circle cx="115" cy="-9" r="1.8" fill="#F3D98B"/>
 <use href="#chhatri" x="72" y="5" width="14" height="20"/>
 <use href="#chhatri" x="144" y="5" width="14" height="20"/>
 <use href="#chhatri" x="12" y="23" width="12" height="18"/>
 <use href="#chhatri" x="206" y="23" width="12" height="18"/>
-<path d="M37 41C37 32 53 32 53 41Z" fill="#EED7A4" stroke="#C9A04A" stroke-width=".6"/>
-<path d="M177 41C177 32 193 32 193 41Z" fill="#EED7A4" stroke="#C9A04A" stroke-width=".6"/>
+<use href="#chhatri" x="-3" y="52" width="11" height="16"/>
+<use href="#chhatri" x="222" y="52" width="11" height="16"/>
+<path d="M37 41C37 32 53 32 53 41Z" fill="url(#domeG)" stroke="#C9A04A" stroke-width=".6"/>
+<path d="M177 41C177 32 193 32 193 41Z" fill="url(#domeG)" stroke="#C9A04A" stroke-width=".6"/>
 <rect class="win" x="24" y="83" width="5" height="10" fill="#FFF4C8"/>
 <rect class="win" x="96" y="83" width="5" height="10" fill="#FFF4C8" style="animation-delay:1s"/>
 <rect class="win" x="168" y="83" width="5" height="10" fill="#FFF4C8" style="animation-delay:2s"/>
 <rect class="win" x="40" y="53" width="5" height="9" fill="#FFF4C8" style="animation-delay:1.5s"/>
 <rect class="win" x="186" y="53" width="5" height="9" fill="#FFF4C8" style="animation-delay:.5s"/>
-<rect class="win" x="132" y="34" width="5" height="9" fill="#FFF4C8" style="animation-delay:2.5s"/>
+<rect class="win" x="113" y="34" width="5" height="8" fill="#FFF4C8" style="animation-delay:2.5s"/>
 </symbol>
 </defs>
 <ellipse cx="195" cy="150" rx="280" ry="110" fill="url(#dusk)"/>
-<path d="M0 168C40 140 70 150 100 132C130 116 160 128 190 118C230 104 260 126 300 112C330 102 360 118 390 108V300H0Z" fill="#0D4A39"/>
-<path d="M0 196C30 180 60 188 90 178C120 168 150 176 175 170C215 160 250 172 290 164C330 156 360 172 390 166V300H0Z" fill="#0B4132"/>
+<path d="M0 168C40 140 70 150 100 132C130 116 160 128 190 118C230 104 260 126 300 112C330 102 360 118 390 108V300H0Z" fill="#1E4F57"/>
+<path d="M0 196C30 180 60 188 90 178C120 168 150 176 175 170C215 160 250 172 290 164C330 156 360 172 390 166V300H0Z" fill="#164340"/>
 <ellipse cx="195" cy="180" rx="150" ry="70" fill="url(#palGlow)"/>
 <use href="#palace" x="80" y="114" width="230" height="120"/>
-<path d="M0 252C40 238 72 236 92 232H300C330 236 360 244 390 240V300H0Z" fill="#083527"/>
-<path d="M0 270C60 258 120 264 180 260C250 256 320 264 390 258V300H0Z" fill="#06281F"/>
+<path d="M0 252C40 238 72 236 92 232H300C330 236 360 244 390 240V300H0Z" fill="#0F3633"/>
+<path d="M0 270C60 258 120 264 180 260C250 256 320 264 390 258V300H0Z" fill="#0A2A27"/>
 <rect x="0" y="281" width="390" height="140" fill="url(#lake)"/>
 <g clip-path="url(#lakeClip)"><g class="refl"><use href="#palace" x="80" y="114" width="230" height="120" transform="translate(0 518) scale(1 -1)" filter="url(#soft)"/></g></g>
 <g stroke="#E3C27A" stroke-linecap="round" fill="none" opacity=".55">
@@ -250,12 +300,16 @@ p,h1,h2,h3{margin:0}
 <g class="diya" style="animation-delay:-3s"><circle cx="276" cy="384" r="12" fill="url(#dglow)"/><path d="M269 384Q276 390 283 384Z" fill="#D9A84E"/><ellipse cx="276" cy="381" rx="1.6" ry="3" fill="#FFE3A0"/></g>
 <g class="diya" style="animation-delay:-1.5s"><circle cx="334" cy="350" r="12" fill="url(#dglow)"/><path d="M327 350Q334 356 341 350Z" fill="#D9A84E"/><ellipse cx="334" cy="347" rx="1.6" ry="3" fill="#FFE3A0"/></g>
 </svg>
-<div class="scroll-hint"><p class="caps" style="font-size:10.5px;letter-spacing:.26em;color:#F3EAD2">SCROLL</p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3EAD2" stroke-width="1.6" style="animation:bob 1.8s ease-in-out infinite" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+
+<div class="layer lan-front" id="lFront"></div>
+<div class="j-hint" id="jHint"><p class="caps" style="font-size:10.5px;letter-spacing:.26em;color:#F3EAD2">SCROLL TO ENTER AURIKA</p><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3EAD2" stroke-width="1.6" style="animation:bob 1.8s ease-in-out infinite" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="flash" id="flash"></div>
+</div>
 </section>
 
 <!-- ============ SAVE THE DATE + COUPLE ============ -->
-<section class="sec jaali" style="padding-top:68px;gap:18px">
-<svg width="180" height="18" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#B8893A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#B8893A"/><circle cx="90" cy="9" r="2" fill="#0B6B4B"/><circle cx="76" cy="9" r="1.6" fill="#B8893A"/><circle cx="104" cy="9" r="1.6" fill="#B8893A"/></svg>
+<section class="sec jaali" style="padding-top:60px;gap:18px;background-color:#FBF0D6">
+<svg class="orn" width="180" height="18" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#B8893A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#B8893A"/></svg>
 <h2 class="foil script rise" style="font-size:56px;line-height:1.1">Save the Date</h2>
 <p class="lead rise" style="animation-delay:.15s">Every beautiful story has a moment worth celebrating, and ours is just around the corner. Our hearts are full, our excitement is growing, and there's a special date we'd love you to save!</p>
 
@@ -277,7 +331,6 @@ p,h1,h2,h3{margin:0}
 </g>
 <ellipse cx="170" cy="462" rx="130" ry="12" fill="#C9A04A" opacity=".22"/>
 <g transform="translate(-4 34)">
-<!-- groom -->
 <g transform="translate(16 0)">
 <path class="sway" style="transform-origin:90% 0" d="M101 66C84 88 80 128 88 176L99 174C94 132 98 98 110 76Z" fill="#9E1F4E"/>
 <path d="M140 118C152 130 162 150 172 168L164 176C156 160 146 144 136 132Z" fill="#F1E6CF"/>
@@ -311,7 +364,6 @@ p,h1,h2,h3{margin:0}
 <circle cx="118.5" cy="60" r="4" fill="#F3D98B" stroke="#B8893A"><animate attributeName="fill" values="#F3D98B;#FFFBEA;#F3D98B" dur="2.4s" repeatCount="indefinite"/></circle>
 <path d="M114.5 62Q118.5 70 122.5 62" stroke="#FFF6E0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 3" fill="none"/>
 </g>
-<!-- bride -->
 <g>
 <path d="M190 80C180 112 177 152 183 200C186 220 179 236 186 248C197 238 199 214 197 190H215C215 214 219 238 231 248C237 236 229 220 231 200C237 152 233 112 222 80Z" fill="#2A1A14"/>
 <path class="sway" style="transform-origin:20% 0;animation-duration:7s" d="M186 76C190 56 222 54 228 74C244 124 256 224 276 402L254 406C242 300 228 184 214 112Z" fill="#E0457A" opacity=".55" stroke="#E3C27A" stroke-width="1.4"/>
@@ -367,6 +419,7 @@ p,h1,h2,h3{margin:0}
 
 <!-- ============ THE DATE ============ -->
 <section class="sec" style="padding-top:52px;background:#F4ECDD;gap:14px" id="dateSec">
+<svg class="orn" width="180" height="18" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#B8893A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#B8893A"/></svg>
 <h2 class="foil script rise" style="font-size:52px;line-height:1.1">The Date</h2>
 <p class="label">SCRATCH EACH CARD TO REVEAL</p>
 <div class="cards">
@@ -389,7 +442,8 @@ p,h1,h2,h3{margin:0}
 
 <!-- ============ CELEBRATIONS ============ -->
 <section class="sec jaali" style="padding:60px 22px 70px;gap:30px">
-<h2 class="foil script rise" style="font-size:50px;line-height:1.1">The Celebrations</h2>
+<svg class="orn" width="180" height="18" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#B8893A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#B8893A"/></svg>
+<h2 class="foil script rise" style="margin-top:-14px;font-size:50px;line-height:1.1">The Celebrations</h2>
 <article class="event rise l">
 <div class="medal"><span class="ring"></span><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F3D98B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4 0-6-3-6-6V9a1.5 1.5 0 013 0V6a1.5 1.5 0 013 0V5a1.5 1.5 0 013 0v1.5a1.5 1.5 0 013 0V15c0 3-2 6-6 6z"/><circle cx="12" cy="14" r="2"/><path d="M12 10.5v1M12 16.5v1M8.5 14h1M14.5 14h1"/></svg></div>
 <p class="date">FRIDAY · 19 FEBRUARY 2027</p>
@@ -418,14 +472,14 @@ p,h1,h2,h3{margin:0}
 
 <!-- ============ VENUE ============ -->
 <section class="sec" style="padding:0 0 56px;background:#F4ECDD;gap:14px">
-<svg viewBox="0 60 390 260" style="display:block;width:100%;height:auto;background:linear-gradient(180deg,#04291F,#0A4636)" aria-hidden="true">
+<svg viewBox="0 60 390 260" style="display:block;width:100%;height:auto;background:linear-gradient(180deg,#0B2740,#2B6A60)" aria-hidden="true">
 <ellipse cx="195" cy="150" rx="280" ry="110" fill="url(#dusk)"/>
-<path d="M0 168C40 140 70 150 100 132C130 116 160 128 190 118C230 104 260 126 300 112C330 102 360 118 390 108V320H0Z" fill="#0D4A39"/>
+<path d="M0 168C40 140 70 150 100 132C130 116 160 128 190 118C230 104 260 126 300 112C330 102 360 118 390 108V320H0Z" fill="#1E4F57"/>
 <ellipse cx="195" cy="180" rx="150" ry="70" fill="url(#palGlow)"/>
 <use href="#palace" x="80" y="114" width="230" height="120"/>
-<path d="M0 252C40 238 72 236 92 232H300C330 236 360 244 390 240V320H0Z" fill="#083527"/>
-<path d="M0 270C60 258 120 264 180 260C250 256 320 264 390 258V320H0Z" fill="#06281F"/>
-<rect x="0" y="281" width="390" height="40" fill="#0B4A39"/>
+<path d="M0 252C40 238 72 236 92 232H300C330 236 360 244 390 240V320H0Z" fill="#0F3633"/>
+<path d="M0 270C60 258 120 264 180 260C250 256 320 264 390 258V320H0Z" fill="#0A2A27"/>
+<rect x="0" y="281" width="390" height="40" fill="#1F5A58"/>
 <path d="M150 296H240M110 310H280" stroke="#E3C27A" stroke-width="1" opacity=".6"/>
 </svg>
 <h2 class="foil script rise" style="margin-top:22px;font-size:48px;line-height:1.1">The Venue</h2>
@@ -440,7 +494,7 @@ p,h1,h2,h3{margin:0}
 <p class="rise" style="font-style:italic;font-size:20px;line-height:1.55;color:#F3EAD2">As we step into our forever, we would love to have you by our side, making memories that last a lifetime.</p>
 <p class="foil2 script rise" style="font-size:54px;line-height:1.2">Save the Date!</p>
 <p class="caps" style="font-size:11px;letter-spacing:.16em;color:#EAD9AE">DETAILED INVITATION AND ITINERARY TO FOLLOW</p>
-<svg class="divider" width="180" height="18" viewBox="0 0 180 18" style="margin:18px 0 6px" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#E3C27A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#E3C27A"/><circle cx="90" cy="9" r="2" fill="#F3D98B"/></svg>
+<svg class="orn" width="180" height="18" viewBox="0 0 180 18" style="margin:18px 0 6px" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#E3C27A"/><path d="M90 1l8 8-8 8-8-8z" fill="none" stroke="#E3C27A"/></svg>
 <p class="script rise" style="font-size:34px;color:#F3EAD2">With lots of love,</p>
 <p class="foil2 caps rise" style="font-size:19px;font-weight:600;letter-spacing:.14em;animation-delay:.2s">CHALLA &amp; VAYA FAMILY</p>
 <div class="rise" style="margin-top:22px;width:84px;height:84px;border-radius:50%;border:1px solid #E3C27A;outline:1px solid rgba(227,194,122,.45);outline-offset:5px;display:flex;align-items:center;justify-content:center;animation-delay:.4s">
@@ -460,6 +514,9 @@ p,h1,h2,h3{margin:0}
   var root = document.documentElement;
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
   /* ---------- music ---------- */
   var bgm = document.getElementById('bgm');
@@ -479,38 +536,58 @@ p,h1,h2,h3{margin:0}
   bgm.addEventListener('error', function () { musicBtn.hidden = true; });
   if (bgm.error) musicBtn.hidden = true;
 
-  /* ---------- opening gate ---------- */
+  /* ---------- sky lanterns ---------- */
+  function lanterns(el, n, minS, maxS, minD, maxD, op) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span'), w = minS + Math.random() * (maxS - minS), d = minD + Math.random() * (maxD - minD);
+      s.className = 'lan';
+      s.style.width = w + 'px'; s.style.height = (w * 1.3) + 'px';
+      s.style.left = (Math.random() * 96) + '%';
+      s.style.setProperty('--d', d + 's');
+      s.style.setProperty('--dl', (-Math.random() * d) + 's');
+      s.style.setProperty('--sx', ((Math.random() * 30) - 15) + 'px');
+      s.style.setProperty('--o', op);
+      el.appendChild(s);
+    }
+  }
+  if (!reduce) {
+    lanterns(document.getElementById('lBack'), 22, 7, 15, 22, 34, .9);
+    lanterns(document.getElementById('lFront'), 5, 26, 40, 14, 20, .85);
+  }
+
+  /* ---------- gate: light the diya, then open the doors ---------- */
   var gate = document.getElementById('gate');
   var arch = document.getElementById('arch');
   var opened = false;
   function enter() {
     if (opened) return;
     opened = true;
-    arch.classList.add('open');
+    gate.classList.add('lit');
     play();
+    setTimeout(function () { arch.classList.add('open'); }, reduce ? 0 : 2100);
     setTimeout(function () {
       gate.classList.add('gone');
       document.body.classList.remove('locked');
       document.body.classList.add('entered');
       startFireworks();
-    }, reduce ? 0 : 1700);
+    }, reduce ? 0 : 3900);
   }
   document.getElementById('gateBtn').addEventListener('click', enter);
 
-  /* ---------- fireworks over Aurika ---------- */
+  /* ---------- fireworks ---------- */
   var fw = document.getElementById('fw');
-  var hero = document.getElementById('hero');
+  var pin = document.getElementById('pin');
   var fctx = fw.getContext('2d');
-  var rockets = [], sparks = [], fwOn = false, heroVisible = true, lastLaunch = 0;
+  var rockets = [], sparks = [], fwOn = false, fwActive = true, lastLaunch = 0;
   var COLORS = ['#F3D98B', '#FFE7A8', '#FFF6DC', '#F5A3B5', '#E3C27A', '#FFC46B'];
   function sizeFw() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    fw.width = hero.clientWidth * dpr; fw.height = hero.clientHeight * dpr;
+    fw.width = pin.clientWidth * dpr; fw.height = pin.clientHeight * dpr;
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function launch() {
-    var w = hero.clientWidth, h = hero.clientHeight;
-    rockets.push({ x: w * (0.15 + Math.random() * 0.7), y: h * 0.62, tx: h * (0.1 + Math.random() * 0.22), vy: -(4.2 + Math.random() * 1.4), c: COLORS[(Math.random() * COLORS.length) | 0] });
+    var w = pin.clientWidth, h = pin.clientHeight;
+    rockets.push({ x: w * (0.12 + Math.random() * 0.76), y: h * 0.7, tx: h * (0.08 + Math.random() * 0.22), vy: -(4.4 + Math.random() * 1.4), c: COLORS[(Math.random() * COLORS.length) | 0] });
   }
   function burst(x, y, c) {
     var n = 46 + ((Math.random() * 20) | 0);
@@ -522,10 +599,10 @@ p,h1,h2,h3{margin:0}
   function frame(t) {
     if (!fwOn) return;
     requestAnimationFrame(frame);
-    if (!heroVisible || document.hidden) return;
-    var w = hero.clientWidth, h = hero.clientHeight;
+    if (document.hidden) return;
+    var w = pin.clientWidth, h = pin.clientHeight;
     fctx.clearRect(0, 0, w, h);
-    if (t - lastLaunch > 900 + Math.random() * 900) { launch(); lastLaunch = t; }
+    if (fwActive && t - lastLaunch > 1000 + Math.random() * 900) { launch(); lastLaunch = t; }
     fctx.globalCompositeOperation = 'lighter';
     for (var i = rockets.length - 1; i >= 0; i--) {
       var r = rockets[i];
@@ -549,14 +626,46 @@ p,h1,h2,h3{margin:0}
   function startFireworks() {
     if (reduce || fwOn) return;
     sizeFw(); fwOn = true;
-    burst(hero.clientWidth * 0.3, hero.clientHeight * 0.2, '#F3D98B');
-    setTimeout(function () { burst(hero.clientWidth * 0.72, hero.clientHeight * 0.16, '#F5A3B5'); }, 400);
+    burst(pin.clientWidth * 0.28, pin.clientHeight * 0.2, '#F3D98B');
+    setTimeout(function () { burst(pin.clientWidth * 0.72, pin.clientHeight * 0.15, '#F5A3B5'); }, 450);
     requestAnimationFrame(frame);
   }
-  window.addEventListener('resize', function () { if (fwOn) sizeFw(); sizeDust(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(hero);
+
+  /* ---------- scroll journey: lanterns -> Aurika rises -> fly into the doorway ---------- */
+  var journey = document.getElementById('journey');
+  var jText = document.getElementById('jText');
+  var scene = document.getElementById('scene');
+  var lBack = document.getElementById('lBack');
+  var lFront = document.getElementById('lFront');
+  var flash = document.getElementById('flash');
+  var jHint = document.getElementById('jHint');
+  var ticking = false;
+  function journeyFrame() {
+    ticking = false;
+    var H = pin.clientHeight, top = journey.offsetTop;
+    var p = clamp((window.scrollY - top) / (journey.offsetHeight - H), 0, 1);
+    var tText = ease(seg(p, 0.02, 0.3));
+    jText.style.transform = 'translateY(' + (-tText * H * 0.28) + 'px) scale(' + (1 - tText * 0.12) + ')';
+    jText.style.opacity = String(1 - tText);
+    jHint.style.opacity = String(1 - seg(p, 0, 0.06));
+    var sceneH = pin.clientWidth * 420 / 390;
+    var rise = ease(seg(p, 0, 0.38));
+    var zoom = ease(seg(p, 0.48, 0.97));
+    var s = 1 + zoom * 9;
+    var doorY = H - sceneH * (1 - 0.442);
+    var startY = sceneH * 0.62;
+    var ty = (1 - rise) * startY + zoom * (H * 0.5 - doorY);
+    scene.style.transform = 'translateY(' + ty + 'px) scale(' + s + ')';
+    lBack.style.transform = 'translateY(' + (-p * H * 0.25) + 'px)';
+    lFront.style.transform = 'translateY(' + (-p * H * 1.1) + 'px)';
+    lFront.style.opacity = String(1 - seg(p, 0.5, 0.8));
+    flash.style.opacity = String(ease(seg(p, 0.8, 0.98)));
+    fwActive = p < 0.45;
   }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(journeyFrame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { if (fwOn) sizeFw(); sizeDust(); journeyFrame(); });
+  journeyFrame();
 
   /* ---------- floating gold dust ---------- */
   var dust = document.getElementById('dust'), dctx = dust.getContext('2d'), motes = [];
@@ -566,7 +675,7 @@ p,h1,h2,h3{margin:0}
     dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   sizeDust();
-  for (var k = 0; k < 34; k++) motes.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: 0.6 + Math.random() * 1.6, v: 0.15 + Math.random() * 0.35, p: Math.random() * 6.28 });
+  for (var k = 0; k < 30; k++) motes.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: 0.6 + Math.random() * 1.6, v: 0.15 + Math.random() * 0.35, p: Math.random() * 6.28 });
   function dustFrame() {
     requestAnimationFrame(dustFrame);
     if (document.hidden) return;
@@ -583,17 +692,6 @@ p,h1,h2,h3{margin:0}
     dctx.globalAlpha = 1;
   }
   if (!reduce) requestAnimationFrame(dustFrame);
-
-  /* ---------- hero parallax ---------- */
-  var heroText = document.getElementById('heroText');
-  var scene = document.getElementById('scene');
-  if (!reduce) window.addEventListener('scroll', function () {
-    var y = window.scrollY;
-    if (y > hero.clientHeight) return;
-    heroText.style.transform = 'translateY(' + y * 0.35 + 'px)';
-    heroText.style.opacity = String(Math.max(0, 1 - y / (hero.clientHeight * 0.6)));
-    scene.style.transform = 'translateY(' + y * 0.12 + 'px)';
-  }, { passive: true });
 
   /* ---------- petal shower ---------- */
   var PCOL = ['#E8A9B4', '#F6B21B', '#E8871E', '#F3D98B', '#E0457A'];
@@ -662,7 +760,6 @@ p,h1,h2,h3{margin:0}
       if (++moves % 8 === 0 && cleared() > 0.45) { wrap.classList.add('done'); checkAll(); }
     });
     cv.addEventListener('pointerup', function () { down = false; if (cleared() > 0.45) { wrap.classList.add('done'); checkAll(); } });
-    cv.addEventListener('click', function () { if (!moves) { scratchAt({ x: cv.clientWidth / 2, y: cv.clientHeight / 2 }); } });
   });
   document.getElementById('revealAll').addEventListener('click', function () {
     scratches.forEach(function (s) { s.classList.add('done'); }); checkAll();
@@ -686,8 +783,8 @@ p,h1,h2,h3{margin:0}
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- reveal on scroll + finale shower ---------- */
-  var items = document.querySelectorAll('.rise, .zoom');
+  /* ---------- reveal on scroll + petal showers ---------- */
+  var items = document.querySelectorAll('.rise, .zoom, .orn');
   var closing = document.getElementById('closing');
   var stage = document.getElementById('stage');
   var showered = { closing: false, stage: false };
