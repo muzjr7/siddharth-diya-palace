@@ -581,6 +581,18 @@ p,h1,h2,h3{margin:0}
   document.addEventListener('click', firstTap, { once: true });
   document.addEventListener('touchend', firstTap, { once: true, passive: true });
   bgm.addEventListener('error', function () { musicBtn.hidden = true; });
+  // pause when the guest leaves the page; pick up again when they come back (if it was playing)
+  var resumeOnReturn = false;
+  function goneAway() {
+    if (playing || !bgm.paused) { resumeOnReturn = true; bgm.pause(); playing = false; renderMusic(); }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) goneAway();
+    else if (resumeOnReturn) { resumeOnReturn = false; play(); }
+  });
+  window.addEventListener('pagehide', goneAway);
+  window.addEventListener('blur', function () { if (document.hidden) goneAway(); });
+  bgm.addEventListener('pause', function () { if (playing) { playing = false; renderMusic(); } });
   if (bgm.error) musicBtn.hidden = true;
 
   /* ---------- gate: light the diya, the palace warms, the doors open onto the lantern sky ---------- */
